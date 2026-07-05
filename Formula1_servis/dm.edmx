@@ -1,0 +1,1057 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Formula1Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bolidi">
+          <Key>
+            <PropertyRef Name="BolidID" />
+          </Key>
+          <Property Name="BolidID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naziv" Type="nvarchar" MaxLength="30" />
+          <Property Name="GodinaProizvodnje" Type="int" />
+          <Property Name="Motor" Type="nvarchar" MaxLength="20" />
+          <Property Name="TimID" Type="int" />
+        </EntityType>
+        <EntityType Name="Drzava">
+          <Key>
+            <PropertyRef Name="DrzavaID" />
+          </Key>
+          <Property Name="DrzavaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naziv" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Natjecanje">
+          <Key>
+            <PropertyRef Name="NatjecanjeID" />
+          </Key>
+          <Property Name="NatjecanjeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naziv" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Staza">
+          <Key>
+            <PropertyRef Name="StazaID" />
+          </Key>
+          <Property Name="StazaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naziv" Type="nvarchar" MaxLength="50" />
+          <Property Name="Lokacija" Type="nvarchar" MaxLength="50" />
+          <Property Name="DuzinaStaze" Type="int" />
+          <Property Name="BrojKrivina" Type="int" />
+          <Property Name="RekordStaze" Type="int" />
+        </EntityType>
+        <EntityType Name="Timovi">
+          <Key>
+            <PropertyRef Name="TimID" />
+          </Key>
+          <Property Name="TimID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naziv" Type="nvarchar" MaxLength="20" />
+          <Property Name="DrzavaID" Type="int" />
+          <Property Name="UtrkaID" Type="int" />
+          <Property Name="NatjecanjeID" Type="int" />
+        </EntityType>
+        <EntityType Name="Utrka">
+          <Key>
+            <PropertyRef Name="UtrkaID" />
+          </Key>
+          <Property Name="UtrkaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naziv" Type="nvarchar" MaxLength="50" />
+          <Property Name="DatumOdrzavanja" Type="datetime" />
+          <Property Name="DrzavaID" Type="int" />
+          <Property Name="BrojKrugova" Type="int" />
+          <Property Name="StazaID" Type="int" />
+        </EntityType>
+        <EntityType Name="Vozaci">
+          <Key>
+            <PropertyRef Name="VozacID" />
+          </Key>
+          <Property Name="VozacID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Ime" Type="nvarchar" MaxLength="20" />
+          <Property Name="Prezime" Type="nvarchar" MaxLength="20" />
+          <Property Name="DatumRodjenja" Type="datetime" />
+          <Property Name="DrzavaID" Type="int" />
+          <Property Name="TimID" Type="int" />
+          <Property Name="Sifra" Type="nvarchar" MaxLength="20" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK__Bolidi__TimID__4BAC3F29">
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="0..1" />
+          <End Role="Bolidi" Type="Self.Bolidi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Timovi">
+              <PropertyRef Name="TimID" />
+            </Principal>
+            <Dependent Role="Bolidi">
+              <PropertyRef Name="TimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Timovi__DrzavaID__4222D4EF">
+          <End Role="Drzava" Type="Self.Drzava" Multiplicity="0..1" />
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Drzava">
+              <PropertyRef Name="DrzavaID" />
+            </Principal>
+            <Dependent Role="Timovi">
+              <PropertyRef Name="DrzavaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Timovi__Natjecan__440B1D61">
+          <End Role="Natjecanje" Type="Self.Natjecanje" Multiplicity="0..1" />
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Natjecanje">
+              <PropertyRef Name="NatjecanjeID" />
+            </Principal>
+            <Dependent Role="Timovi">
+              <PropertyRef Name="NatjecanjeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Timovi__UtrkaID__4316F928">
+          <End Role="Utrka" Type="Self.Utrka" Multiplicity="0..1" />
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utrka">
+              <PropertyRef Name="UtrkaID" />
+            </Principal>
+            <Dependent Role="Timovi">
+              <PropertyRef Name="UtrkaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Utrka__DrzavaID__3C69FB99">
+          <End Role="Drzava" Type="Self.Drzava" Multiplicity="0..1" />
+          <End Role="Utrka" Type="Self.Utrka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Drzava">
+              <PropertyRef Name="DrzavaID" />
+            </Principal>
+            <Dependent Role="Utrka">
+              <PropertyRef Name="DrzavaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Utrka__StazaID__3D5E1FD2">
+          <End Role="Staza" Type="Self.Staza" Multiplicity="0..1" />
+          <End Role="Utrka" Type="Self.Utrka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staza">
+              <PropertyRef Name="StazaID" />
+            </Principal>
+            <Dependent Role="Utrka">
+              <PropertyRef Name="StazaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Vozaci__DrzavaID__46E78A0C">
+          <End Role="Drzava" Type="Self.Drzava" Multiplicity="0..1" />
+          <End Role="Vozaci" Type="Self.Vozaci" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Drzava">
+              <PropertyRef Name="DrzavaID" />
+            </Principal>
+            <Dependent Role="Vozaci">
+              <PropertyRef Name="DrzavaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Vozaci__TimID__47DBAE45">
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="0..1" />
+          <End Role="Vozaci" Type="Self.Vozaci" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Timovi">
+              <PropertyRef Name="TimID" />
+            </Principal>
+            <Dependent Role="Vozaci">
+              <PropertyRef Name="TimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Brisanje_Bolida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BolidID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Brisanje_Vozaca" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VozacID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="DrzavaCombobox" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="getBolidi" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BolidID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="getIzmjena" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TimID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="getKomboboxNatjecanja" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="getKomboboxTimovi" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="getKomboboxUtrka" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="getStaze" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StazaID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="getUtrke" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="getVozace" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VozacID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Izbrisi_Tim" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TimID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Izmjena_Bolida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="BolidID" Type="int" Mode="In" />
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="GodinaProizvodnje" Type="int" Mode="In" />
+          <Parameter Name="Motor" Type="nvarchar" Mode="In" />
+          <Parameter Name="TimID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Izmjena_Staza" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StazaID" Type="int" Mode="In" />
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="Lokacija" Type="nvarchar" Mode="In" />
+          <Parameter Name="DuzinaStaze" Type="int" Mode="In" />
+          <Parameter Name="BrojKrivina" Type="int" Mode="In" />
+          <Parameter Name="RekordStaze" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Izmjena_Timova" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TimID" Type="int" Mode="In" />
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="DrzavaID" Type="int" Mode="In" />
+          <Parameter Name="UtrkaID" Type="int" Mode="In" />
+          <Parameter Name="NatjecanjeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Izmjena_Vozaca" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VozacID" Type="int" Mode="In" />
+          <Parameter Name="Ime" Type="nvarchar" Mode="In" />
+          <Parameter Name="Prezime" Type="nvarchar" Mode="In" />
+          <Parameter Name="DatumRodjenja" Type="datetime" Mode="In" />
+          <Parameter Name="DrzavaID" Type="int" Mode="In" />
+          <Parameter Name="TimID" Type="int" Mode="In" />
+          <Parameter Name="Sifra" Type="nvarchar" Mode="In" />
+          <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Login_Vozaca" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+          <Parameter Name="Sifra" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Pretraga_Bolida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Pretraga_Staza" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Pretraga_Timova" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="DrzavaID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pretrazi_Vozace" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Ime" Type="nvarchar" Mode="In" />
+          <Parameter Name="Prezime" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Prikaz_Bolida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Prikaz_Staza" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Prikaz_Timova" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Prikazi_Vozace" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Register_Vozaca" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Ime" Type="nvarchar" Mode="In" />
+          <Parameter Name="Prezime" Type="nvarchar" Mode="In" />
+          <Parameter Name="DatumRodjenja" Type="datetime" Mode="In" />
+          <Parameter Name="DrzavaID" Type="int" Mode="In" />
+          <Parameter Name="TimID" Type="int" Mode="In" />
+          <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+          <Parameter Name="Sifra" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Unos_Bolida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="GodinaProizvodnje" Type="int" Mode="In" />
+          <Parameter Name="Motor" Type="nvarchar" Mode="In" />
+          <Parameter Name="TimID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Unos_Staza" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="Lokacija" Type="nvarchar" Mode="In" />
+          <Parameter Name="DuzinaStaze" Type="int" Mode="In" />
+          <Parameter Name="BrojKrivina" Type="int" Mode="In" />
+          <Parameter Name="RekordStaze" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Unos_Timova" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Naziv" Type="nvarchar" Mode="In" />
+          <Parameter Name="DrzavaID" Type="int" Mode="In" />
+          <Parameter Name="UtrkaID" Type="int" Mode="In" />
+          <Parameter Name="NatjecanjeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Unos_Vozaca" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Ime" Type="nvarchar" Mode="In" />
+          <Parameter Name="Prezime" Type="nvarchar" Mode="In" />
+          <Parameter Name="DatumRodjenja" Type="datetime" Mode="In" />
+          <Parameter Name="DrzavaID" Type="int" Mode="In" />
+          <Parameter Name="TimID" Type="int" Mode="In" />
+          <Parameter Name="Sifra" Type="nvarchar" Mode="In" />
+          <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Utrka_Combobox" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UtrkaID" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="Formula1ModelStoreContainer">
+          <EntitySet Name="Bolidi" EntityType="Self.Bolidi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Drzava" EntityType="Self.Drzava" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Natjecanje" EntityType="Self.Natjecanje" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Staza" EntityType="Self.Staza" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Timovi" EntityType="Self.Timovi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Utrka" EntityType="Self.Utrka" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vozaci" EntityType="Self.Vozaci" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Bolidi__TimID__4BAC3F29" Association="Self.FK__Bolidi__TimID__4BAC3F29">
+            <End Role="Timovi" EntitySet="Timovi" />
+            <End Role="Bolidi" EntitySet="Bolidi" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Timovi__DrzavaID__4222D4EF" Association="Self.FK__Timovi__DrzavaID__4222D4EF">
+            <End Role="Drzava" EntitySet="Drzava" />
+            <End Role="Timovi" EntitySet="Timovi" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Timovi__Natjecan__440B1D61" Association="Self.FK__Timovi__Natjecan__440B1D61">
+            <End Role="Natjecanje" EntitySet="Natjecanje" />
+            <End Role="Timovi" EntitySet="Timovi" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Timovi__UtrkaID__4316F928" Association="Self.FK__Timovi__UtrkaID__4316F928">
+            <End Role="Utrka" EntitySet="Utrka" />
+            <End Role="Timovi" EntitySet="Timovi" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Utrka__DrzavaID__3C69FB99" Association="Self.FK__Utrka__DrzavaID__3C69FB99">
+            <End Role="Drzava" EntitySet="Drzava" />
+            <End Role="Utrka" EntitySet="Utrka" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Utrka__StazaID__3D5E1FD2" Association="Self.FK__Utrka__StazaID__3D5E1FD2">
+            <End Role="Staza" EntitySet="Staza" />
+            <End Role="Utrka" EntitySet="Utrka" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vozaci__DrzavaID__46E78A0C" Association="Self.FK__Vozaci__DrzavaID__46E78A0C">
+            <End Role="Drzava" EntitySet="Drzava" />
+            <End Role="Vozaci" EntitySet="Vozaci" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vozaci__TimID__47DBAE45" Association="Self.FK__Vozaci__TimID__47DBAE45">
+            <End Role="Timovi" EntitySet="Timovi" />
+            <End Role="Vozaci" EntitySet="Vozaci" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Formula1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Bolidi">
+          <Key>
+            <PropertyRef Name="BolidID" />
+          </Key>
+          <Property Name="BolidID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naziv" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="GodinaProizvodnje" Type="Int32" />
+          <Property Name="Motor" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TimID" Type="Int32" />
+          <NavigationProperty Name="Timovi" Relationship="Self.FK__Bolidi__TimID__4BAC3F29" FromRole="Bolidi" ToRole="Timovi" />
+        </EntityType>
+        <EntityType Name="Drzava">
+          <Key>
+            <PropertyRef Name="DrzavaID" />
+          </Key>
+          <Property Name="DrzavaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naziv" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Timovis" Relationship="Self.FK__Timovi__DrzavaID__4222D4EF" FromRole="Drzava" ToRole="Timovi" />
+          <NavigationProperty Name="Utrkas" Relationship="Self.FK__Utrka__DrzavaID__3C69FB99" FromRole="Drzava" ToRole="Utrka" />
+          <NavigationProperty Name="Vozacis" Relationship="Self.FK__Vozaci__DrzavaID__46E78A0C" FromRole="Drzava" ToRole="Vozaci" />
+        </EntityType>
+        <EntityType Name="Natjecanje">
+          <Key>
+            <PropertyRef Name="NatjecanjeID" />
+          </Key>
+          <Property Name="NatjecanjeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naziv" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Timovis" Relationship="Self.FK__Timovi__Natjecan__440B1D61" FromRole="Natjecanje" ToRole="Timovi" />
+        </EntityType>
+        <EntityType Name="Staza">
+          <Key>
+            <PropertyRef Name="StazaID" />
+          </Key>
+          <Property Name="StazaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naziv" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Lokacija" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DuzinaStaze" Type="Int32" />
+          <Property Name="BrojKrivina" Type="Int32" />
+          <Property Name="RekordStaze" Type="Int32" />
+          <NavigationProperty Name="Utrkas" Relationship="Self.FK__Utrka__StazaID__3D5E1FD2" FromRole="Staza" ToRole="Utrka" />
+        </EntityType>
+        <EntityType Name="Timovi">
+          <Key>
+            <PropertyRef Name="TimID" />
+          </Key>
+          <Property Name="TimID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naziv" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DrzavaID" Type="Int32" />
+          <Property Name="UtrkaID" Type="Int32" />
+          <Property Name="NatjecanjeID" Type="Int32" />
+          <NavigationProperty Name="Bolidis" Relationship="Self.FK__Bolidi__TimID__4BAC3F29" FromRole="Timovi" ToRole="Bolidi" />
+          <NavigationProperty Name="Drzava" Relationship="Self.FK__Timovi__DrzavaID__4222D4EF" FromRole="Timovi" ToRole="Drzava" />
+          <NavigationProperty Name="Natjecanje" Relationship="Self.FK__Timovi__Natjecan__440B1D61" FromRole="Timovi" ToRole="Natjecanje" />
+          <NavigationProperty Name="Utrka" Relationship="Self.FK__Timovi__UtrkaID__4316F928" FromRole="Timovi" ToRole="Utrka" />
+          <NavigationProperty Name="Vozacis" Relationship="Self.FK__Vozaci__TimID__47DBAE45" FromRole="Timovi" ToRole="Vozaci" />
+        </EntityType>
+        <EntityType Name="Utrka">
+          <Key>
+            <PropertyRef Name="UtrkaID" />
+          </Key>
+          <Property Name="UtrkaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naziv" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DatumOdrzavanja" Type="DateTime" Precision="3" />
+          <Property Name="DrzavaID" Type="Int32" />
+          <Property Name="BrojKrugova" Type="Int32" />
+          <Property Name="StazaID" Type="Int32" />
+          <NavigationProperty Name="Drzava" Relationship="Self.FK__Utrka__DrzavaID__3C69FB99" FromRole="Utrka" ToRole="Drzava" />
+          <NavigationProperty Name="Staza" Relationship="Self.FK__Utrka__StazaID__3D5E1FD2" FromRole="Utrka" ToRole="Staza" />
+          <NavigationProperty Name="Timovis" Relationship="Self.FK__Timovi__UtrkaID__4316F928" FromRole="Utrka" ToRole="Timovi" />
+        </EntityType>
+        <EntityType Name="Vozaci">
+          <Key>
+            <PropertyRef Name="VozacID" />
+          </Key>
+          <Property Name="VozacID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Ime" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Prezime" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DatumRodjenja" Type="DateTime" Precision="3" />
+          <Property Name="DrzavaID" Type="Int32" />
+          <Property Name="TimID" Type="Int32" />
+          <NavigationProperty Name="Drzava" Relationship="Self.FK__Vozaci__DrzavaID__46E78A0C" FromRole="Vozaci" ToRole="Drzava" />
+          <NavigationProperty Name="Timovi" Relationship="Self.FK__Vozaci__TimID__47DBAE45" FromRole="Vozaci" ToRole="Timovi" />
+          <Property Name="Sifra" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK__Bolidi__TimID__4BAC3F29">
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="0..1" />
+          <End Role="Bolidi" Type="Self.Bolidi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Timovi">
+              <PropertyRef Name="TimID" />
+            </Principal>
+            <Dependent Role="Bolidi">
+              <PropertyRef Name="TimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Timovi__DrzavaID__4222D4EF">
+          <End Role="Drzava" Type="Self.Drzava" Multiplicity="0..1" />
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Drzava">
+              <PropertyRef Name="DrzavaID" />
+            </Principal>
+            <Dependent Role="Timovi">
+              <PropertyRef Name="DrzavaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Utrka__DrzavaID__3C69FB99">
+          <End Role="Drzava" Type="Self.Drzava" Multiplicity="0..1" />
+          <End Role="Utrka" Type="Self.Utrka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Drzava">
+              <PropertyRef Name="DrzavaID" />
+            </Principal>
+            <Dependent Role="Utrka">
+              <PropertyRef Name="DrzavaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Vozaci__DrzavaID__46E78A0C">
+          <End Role="Drzava" Type="Self.Drzava" Multiplicity="0..1" />
+          <End Role="Vozaci" Type="Self.Vozaci" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Drzava">
+              <PropertyRef Name="DrzavaID" />
+            </Principal>
+            <Dependent Role="Vozaci">
+              <PropertyRef Name="DrzavaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Timovi__Natjecan__440B1D61">
+          <End Role="Natjecanje" Type="Self.Natjecanje" Multiplicity="0..1" />
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Natjecanje">
+              <PropertyRef Name="NatjecanjeID" />
+            </Principal>
+            <Dependent Role="Timovi">
+              <PropertyRef Name="NatjecanjeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Utrka__StazaID__3D5E1FD2">
+          <End Role="Staza" Type="Self.Staza" Multiplicity="0..1" />
+          <End Role="Utrka" Type="Self.Utrka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staza">
+              <PropertyRef Name="StazaID" />
+            </Principal>
+            <Dependent Role="Utrka">
+              <PropertyRef Name="StazaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Timovi__UtrkaID__4316F928">
+          <End Role="Utrka" Type="Self.Utrka" Multiplicity="0..1" />
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utrka">
+              <PropertyRef Name="UtrkaID" />
+            </Principal>
+            <Dependent Role="Timovi">
+              <PropertyRef Name="UtrkaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Vozaci__TimID__47DBAE45">
+          <End Role="Timovi" Type="Self.Timovi" Multiplicity="0..1" />
+          <End Role="Vozaci" Type="Self.Vozaci" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Timovi">
+              <PropertyRef Name="TimID" />
+            </Principal>
+            <Dependent Role="Vozaci">
+              <PropertyRef Name="TimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Formula1Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Bolidis" EntityType="Self.Bolidi" />
+          <EntitySet Name="Drzavas" EntityType="Self.Drzava" />
+          <EntitySet Name="Natjecanjes" EntityType="Self.Natjecanje" />
+          <EntitySet Name="Stazas" EntityType="Self.Staza" />
+          <EntitySet Name="Timovis" EntityType="Self.Timovi" />
+          <EntitySet Name="Utrkas" EntityType="Self.Utrka" />
+          <EntitySet Name="Vozacis" EntityType="Self.Vozaci" />
+          <AssociationSet Name="FK__Bolidi__TimID__4BAC3F29" Association="Self.FK__Bolidi__TimID__4BAC3F29">
+            <End Role="Timovi" EntitySet="Timovis" />
+            <End Role="Bolidi" EntitySet="Bolidis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Timovi__DrzavaID__4222D4EF" Association="Self.FK__Timovi__DrzavaID__4222D4EF">
+            <End Role="Drzava" EntitySet="Drzavas" />
+            <End Role="Timovi" EntitySet="Timovis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Utrka__DrzavaID__3C69FB99" Association="Self.FK__Utrka__DrzavaID__3C69FB99">
+            <End Role="Drzava" EntitySet="Drzavas" />
+            <End Role="Utrka" EntitySet="Utrkas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vozaci__DrzavaID__46E78A0C" Association="Self.FK__Vozaci__DrzavaID__46E78A0C">
+            <End Role="Drzava" EntitySet="Drzavas" />
+            <End Role="Vozaci" EntitySet="Vozacis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Timovi__Natjecan__440B1D61" Association="Self.FK__Timovi__Natjecan__440B1D61">
+            <End Role="Natjecanje" EntitySet="Natjecanjes" />
+            <End Role="Timovi" EntitySet="Timovis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Utrka__StazaID__3D5E1FD2" Association="Self.FK__Utrka__StazaID__3D5E1FD2">
+            <End Role="Staza" EntitySet="Stazas" />
+            <End Role="Utrka" EntitySet="Utrkas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Timovi__UtrkaID__4316F928" Association="Self.FK__Timovi__UtrkaID__4316F928">
+            <End Role="Utrka" EntitySet="Utrkas" />
+            <End Role="Timovi" EntitySet="Timovis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Vozaci__TimID__47DBAE45" Association="Self.FK__Vozaci__TimID__47DBAE45">
+            <End Role="Timovi" EntitySet="Timovis" />
+            <End Role="Vozaci" EntitySet="Vozacis" />
+          </AssociationSet>
+          <FunctionImport Name="Register_Vozaca">
+            <Parameter Name="Ime" Mode="In" Type="String" />
+            <Parameter Name="Prezime" Mode="In" Type="String" />
+            <Parameter Name="DatumRodjenja" Mode="In" Type="DateTime" />
+            <Parameter Name="DrzavaID" Mode="In" Type="Int32" />
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="Sifra" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Login_Vozaca" EntitySet="Vozacis" ReturnType="Collection(Formula1Model.Vozaci)">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="Sifra" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Prikaz_Bolida" ReturnType="Collection(Formula1Model.Prikaz_Bolida_Result)" />
+          <FunctionImport Name="Brisanje_Bolida">
+          <Parameter Name="BolidID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Izmjena_Bolida">
+            <Parameter Name="BolidID" Mode="In" Type="Int32" />
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="GodinaProizvodnje" Mode="In" Type="Int32" />
+            <Parameter Name="Motor" Mode="In" Type="String" />
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Unos_Bolida">
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="GodinaProizvodnje" Mode="In" Type="Int32" />
+            <Parameter Name="Motor" Mode="In" Type="String" />
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pretraga_Bolida" ReturnType="Collection(Formula1Model.Pretraga_Bolida_Result)">
+          <Parameter Name="Naziv" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="getKomboboxTimovi" ReturnType="Collection(Formula1Model.getKomboboxTimovi_Result)" />
+          <FunctionImport Name="getBolidi" EntitySet="Bolidis" ReturnType="Collection(Formula1Model.Bolidi)">
+          <Parameter Name="BolidID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="DrzavaCombobox" ReturnType="Collection(Formula1Model.DrzavaCombobox_Result)" />
+          <FunctionImport Name="Prikazi_Vozace" ReturnType="Collection(Formula1Model.Prikazi_Vozace_Result)" />
+          <FunctionImport Name="Pretrazi_Vozace" ReturnType="Collection(Formula1Model.Pretrazi_Vozace_Result)">
+            <Parameter Name="Ime" Mode="In" Type="String" />
+            <Parameter Name="Prezime" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Brisanje_Vozaca">
+          <Parameter Name="VozacID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Unos_Vozaca">
+            <Parameter Name="Ime" Mode="In" Type="String" />
+            <Parameter Name="Prezime" Mode="In" Type="String" />
+            <Parameter Name="DatumRodjenja" Mode="In" Type="DateTime" />
+            <Parameter Name="DrzavaID" Mode="In" Type="Int32" />
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+            <Parameter Name="Sifra" Mode="In" Type="String" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Izmjena_Vozaca">
+            <Parameter Name="VozacID" Mode="In" Type="Int32" />
+            <Parameter Name="Ime" Mode="In" Type="String" />
+            <Parameter Name="Prezime" Mode="In" Type="String" />
+            <Parameter Name="DatumRodjenja" Mode="In" Type="DateTime" />
+            <Parameter Name="DrzavaID" Mode="In" Type="Int32" />
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+            <Parameter Name="Sifra" Mode="In" Type="String" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="getVozace" EntitySet="Vozacis" ReturnType="Collection(Formula1Model.Vozaci)">
+          <Parameter Name="VozacID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Prikaz_Staza" ReturnType="Collection(Formula1Model.Prikaz_Staza_Result)" />
+          <FunctionImport Name="Pretraga_Staza" ReturnType="Collection(Formula1Model.Pretraga_Staza_Result)">
+          <Parameter Name="Naziv" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Unos_Staza">
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="Lokacija" Mode="In" Type="String" />
+            <Parameter Name="DuzinaStaze" Mode="In" Type="Int32" />
+            <Parameter Name="BrojKrivina" Mode="In" Type="Int32" />
+            <Parameter Name="RekordStaze" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Izmjena_Staza">
+            <Parameter Name="StazaID" Mode="In" Type="Int32" />
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="Lokacija" Mode="In" Type="String" />
+            <Parameter Name="DuzinaStaze" Mode="In" Type="Int32" />
+            <Parameter Name="BrojKrivina" Mode="In" Type="Int32" />
+            <Parameter Name="RekordStaze" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="getStaze" EntitySet="Stazas" ReturnType="Collection(Formula1Model.Staza)">
+          <Parameter Name="StazaID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Prikaz_Timova" ReturnType="Collection(Formula1Model.Prikaz_Timova_Result)" />
+          <FunctionImport Name="Pretraga_Timova" ReturnType="Collection(Formula1Model.Pretraga_Timova_Result)">
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="DrzavaID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Unos_Timova">
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="DrzavaID" Mode="In" Type="Int32" />
+            <Parameter Name="UtrkaID" Mode="In" Type="Int32" />
+            <Parameter Name="NatjecanjeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Utrka_Combobox" ReturnType="Collection(Formula1Model.Utrka_Combobox_Result)">
+          <Parameter Name="UtrkaID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="getKomboboxUtrka" ReturnType="Collection(Formula1Model.getKomboboxUtrka_Result)" />
+          <FunctionImport Name="getKomboboxNatjecanja" ReturnType="Collection(Formula1Model.getKomboboxNatjecanja_Result)" />
+          <FunctionImport Name="getUtrke" ReturnType="Collection(Formula1Model.getUtrke_Result)" />
+          <FunctionImport Name="Izbrisi_Tim">
+          <Parameter Name="TimID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="getIzmjena" EntitySet="Timovis" ReturnType="Collection(Formula1Model.Timovi)">
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Izmjena_Timova">
+            <Parameter Name="TimID" Mode="In" Type="Int32" />
+            <Parameter Name="Naziv" Mode="In" Type="String" />
+            <Parameter Name="DrzavaID" Mode="In" Type="Int32" />
+            <Parameter Name="UtrkaID" Mode="In" Type="Int32" />
+            <Parameter Name="NatjecanjeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Login_Vozaca_Result">
+          <Property Type="Int32" Name="VozacID" Nullable="false" />
+          <Property Type="String" Name="Ime" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Prezime" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="DatumRodjenja" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="DrzavaID" Nullable="true" />
+          <Property Type="Int32" Name="TimID" Nullable="true" />
+          <Property Type="String" Name="Sifra" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="Prikaz_Bolida_Result">
+          <Property Type="Int32" Name="BolidID" Nullable="false" />
+          <Property Type="String" Name="NazivBolida" Nullable="true" MaxLength="30" />
+          <Property Type="String" Name="MotorGodinaProizvodnje" Nullable="true" MaxLength="52" />
+          <Property Type="String" Name="Tim" Nullable="true" MaxLength="42" />
+        </ComplexType>
+        <ComplexType Name="Pretraga_Bolida_Result">
+          <Property Type="Int32" Name="BolidID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="30" />
+          <Property Type="Int32" Name="GodinaProizvodnje" Nullable="true" />
+          <Property Type="String" Name="Motor" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="getKomboboxTimovi_Result">
+          <Property Type="Int32" Name="TimID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="getBolidi_Result">
+          <Property Type="Int32" Name="BolidID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="30" />
+          <Property Type="Int32" Name="GodinaProizvodnje" Nullable="true" />
+          <Property Type="String" Name="Motor" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="TimID" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="DrzavaCombobox_Result">
+          <Property Type="Int32" Name="DrzavaID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="Prikazi_Vozace_Result">
+          <Property Type="Int32" Name="VozacID" Nullable="false" />
+          <Property Type="String" Name="ImePrezime" Nullable="true" MaxLength="41" />
+          <Property Type="String" Name="DatumRodjenja" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="Tim" Nullable="true" MaxLength="42" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Sifra" Nullable="false" MaxLength="59" />
+        </ComplexType>
+        <ComplexType Name="Pretrazi_Vozace_Result">
+          <Property Type="Int32" Name="VozacID" Nullable="false" />
+          <Property Type="String" Name="ImePrezime" Nullable="true" MaxLength="41" />
+          <Property Type="String" Name="DatumRodjenja" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="Tim" Nullable="true" MaxLength="42" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Sifra" Nullable="false" MaxLength="60" />
+        </ComplexType>
+        <ComplexType Name="getVozace_Result">
+          <Property Type="Int32" Name="VozacID" Nullable="false" />
+          <Property Type="String" Name="Ime" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Prezime" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="DatumRodjenja" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="DrzavaID" Nullable="true" />
+          <Property Type="Int32" Name="TimID" Nullable="true" />
+          <Property Type="String" Name="Sifra" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="Prikaz_Staza_Result">
+          <Property Type="Int32" Name="StazaID" Nullable="false" />
+          <Property Type="String" Name="Staza" Nullable="true" MaxLength="102" />
+          <Property Type="String" Name="DuzinaStaze" Nullable="true" MaxLength="31" />
+          <Property Type="String" Name="RekordStaze" Nullable="true" MaxLength="75" />
+        </ComplexType>
+        <ComplexType Name="Pretraga_Staza_Result">
+          <Property Type="Int32" Name="StazaID" Nullable="false" />
+          <Property Type="String" Name="Staza" Nullable="true" MaxLength="102" />
+          <Property Type="String" Name="DuzinaStaze" Nullable="true" MaxLength="31" />
+          <Property Type="String" Name="RekordStaze" Nullable="true" MaxLength="75" />
+        </ComplexType>
+        <ComplexType Name="getStaze_Result">
+          <Property Type="Int32" Name="StazaID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Lokacija" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DuzinaStaze" Nullable="true" />
+          <Property Type="Int32" Name="BrojKrivina" Nullable="true" />
+          <Property Type="Int32" Name="RekordStaze" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Prikaz_Timova_Result">
+          <Property Type="Int32" Name="TimID" Nullable="false" />
+          <Property Type="String" Name="Tim" Nullable="true" MaxLength="42" />
+          <Property Type="String" Name="Vozaci" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="Utrke" Nullable="true" MaxLength="93" />
+        </ComplexType>
+        <ComplexType Name="Pretraga_Timova_Result">
+          <Property Type="Int32" Name="TimID" Nullable="false" />
+          <Property Type="String" Name="Tim" Nullable="true" MaxLength="42" />
+          <Property Type="String" Name="Vozaci" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="Utrke" Nullable="true" MaxLength="93" />
+        </ComplexType>
+        <ComplexType Name="Utrka_Combobox_Result">
+          <Property Type="Int32" Name="UtrkaID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="getKomboboxUtrka_Result">
+          <Property Type="Int32" Name="UtrkaID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="getKomboboxNatjecanja_Result">
+          <Property Type="Int32" Name="NatjecanjeID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="getUtrke_Result">
+          <Property Type="Int32" Name="UtrkaID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="getIzmjena_Result">
+          <Property Type="Int32" Name="TimID" Nullable="false" />
+          <Property Type="String" Name="Naziv" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="DrzavaID" Nullable="true" />
+          <Property Type="Int32" Name="UtrkaID" Nullable="true" />
+          <Property Type="Int32" Name="NatjecanjeID" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Formula1ModelStoreContainer" CdmEntityContainer="Formula1Entities">
+          <EntitySetMapping Name="Bolidis">
+            <EntityTypeMapping TypeName="Formula1Model.Bolidi">
+              <MappingFragment StoreEntitySet="Bolidi">
+                <ScalarProperty Name="BolidID" ColumnName="BolidID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+                <ScalarProperty Name="GodinaProizvodnje" ColumnName="GodinaProizvodnje" />
+                <ScalarProperty Name="Motor" ColumnName="Motor" />
+                <ScalarProperty Name="TimID" ColumnName="TimID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Drzavas">
+            <EntityTypeMapping TypeName="Formula1Model.Drzava">
+              <MappingFragment StoreEntitySet="Drzava">
+                <ScalarProperty Name="DrzavaID" ColumnName="DrzavaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Natjecanjes">
+            <EntityTypeMapping TypeName="Formula1Model.Natjecanje">
+              <MappingFragment StoreEntitySet="Natjecanje">
+                <ScalarProperty Name="NatjecanjeID" ColumnName="NatjecanjeID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Stazas">
+            <EntityTypeMapping TypeName="Formula1Model.Staza">
+              <MappingFragment StoreEntitySet="Staza">
+                <ScalarProperty Name="StazaID" ColumnName="StazaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+                <ScalarProperty Name="Lokacija" ColumnName="Lokacija" />
+                <ScalarProperty Name="DuzinaStaze" ColumnName="DuzinaStaze" />
+                <ScalarProperty Name="BrojKrivina" ColumnName="BrojKrivina" />
+                <ScalarProperty Name="RekordStaze" ColumnName="RekordStaze" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Timovis">
+            <EntityTypeMapping TypeName="Formula1Model.Timovi">
+              <MappingFragment StoreEntitySet="Timovi">
+                <ScalarProperty Name="TimID" ColumnName="TimID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+                <ScalarProperty Name="DrzavaID" ColumnName="DrzavaID" />
+                <ScalarProperty Name="UtrkaID" ColumnName="UtrkaID" />
+                <ScalarProperty Name="NatjecanjeID" ColumnName="NatjecanjeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Utrkas">
+            <EntityTypeMapping TypeName="Formula1Model.Utrka">
+              <MappingFragment StoreEntitySet="Utrka">
+                <ScalarProperty Name="UtrkaID" ColumnName="UtrkaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+                <ScalarProperty Name="DatumOdrzavanja" ColumnName="DatumOdrzavanja" />
+                <ScalarProperty Name="DrzavaID" ColumnName="DrzavaID" />
+                <ScalarProperty Name="BrojKrugova" ColumnName="BrojKrugova" />
+                <ScalarProperty Name="StazaID" ColumnName="StazaID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vozacis">
+            <EntityTypeMapping TypeName="Formula1Model.Vozaci">
+              <MappingFragment StoreEntitySet="Vozaci">
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Sifra" ColumnName="Sifra" />
+                <ScalarProperty Name="VozacID" ColumnName="VozacID" />
+                <ScalarProperty Name="Ime" ColumnName="Ime" />
+                <ScalarProperty Name="Prezime" ColumnName="Prezime" />
+                <ScalarProperty Name="DatumRodjenja" ColumnName="DatumRodjenja" />
+                <ScalarProperty Name="DrzavaID" ColumnName="DrzavaID" />
+                <ScalarProperty Name="TimID" ColumnName="TimID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Register_Vozaca" FunctionName="Formula1Model.Store.Register_Vozaca" />
+          <FunctionImportMapping FunctionImportName="Login_Vozaca" FunctionName="Formula1Model.Store.Login_Vozaca">
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Prikaz_Bolida" FunctionName="Formula1Model.Store.Prikaz_Bolida">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Prikaz_Bolida_Result">
+                <ScalarProperty Name="BolidID" ColumnName="BolidID" />
+                <ScalarProperty Name="NazivBolida" ColumnName="NazivBolida" />
+                <ScalarProperty Name="MotorGodinaProizvodnje" ColumnName="MotorGodinaProizvodnje" />
+                <ScalarProperty Name="Tim" ColumnName="Tim" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Brisanje_Bolida" FunctionName="Formula1Model.Store.Brisanje_Bolida" />
+          <FunctionImportMapping FunctionImportName="Izmjena_Bolida" FunctionName="Formula1Model.Store.Izmjena_Bolida" />
+          <FunctionImportMapping FunctionImportName="Unos_Bolida" FunctionName="Formula1Model.Store.Unos_Bolida" />
+          <FunctionImportMapping FunctionImportName="Pretraga_Bolida" FunctionName="Formula1Model.Store.Pretraga_Bolida">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Pretraga_Bolida_Result">
+                <ScalarProperty Name="BolidID" ColumnName="BolidID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+                <ScalarProperty Name="GodinaProizvodnje" ColumnName="GodinaProizvodnje" />
+                <ScalarProperty Name="Motor" ColumnName="Motor" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="getKomboboxTimovi" FunctionName="Formula1Model.Store.getKomboboxTimovi">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.getKomboboxTimovi_Result">
+                <ScalarProperty Name="TimID" ColumnName="TimID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="getBolidi" FunctionName="Formula1Model.Store.getBolidi">
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="DrzavaCombobox" FunctionName="Formula1Model.Store.DrzavaCombobox">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.DrzavaCombobox_Result">
+                <ScalarProperty Name="DrzavaID" ColumnName="DrzavaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Prikazi_Vozace" FunctionName="Formula1Model.Store.Prikazi_Vozace">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Prikazi_Vozace_Result">
+                <ScalarProperty Name="VozacID" ColumnName="VozacID" />
+                <ScalarProperty Name="ImePrezime" ColumnName="ImePrezime" />
+                <ScalarProperty Name="DatumRodjenja" ColumnName="DatumRodjenja" />
+                <ScalarProperty Name="Tim" ColumnName="Tim" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Sifra" ColumnName="Sifra" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pretrazi_Vozace" FunctionName="Formula1Model.Store.Pretrazi_Vozace">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Pretrazi_Vozace_Result">
+                <ScalarProperty Name="VozacID" ColumnName="VozacID" />
+                <ScalarProperty Name="ImePrezime" ColumnName="ImePrezime" />
+                <ScalarProperty Name="DatumRodjenja" ColumnName="DatumRodjenja" />
+                <ScalarProperty Name="Tim" ColumnName="Tim" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Sifra" ColumnName="Sifra" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Brisanje_Vozaca" FunctionName="Formula1Model.Store.Brisanje_Vozaca" />
+          <FunctionImportMapping FunctionImportName="Unos_Vozaca" FunctionName="Formula1Model.Store.Unos_Vozaca" />
+          <FunctionImportMapping FunctionImportName="Izmjena_Vozaca" FunctionName="Formula1Model.Store.Izmjena_Vozaca" />
+          <FunctionImportMapping FunctionImportName="getVozace" FunctionName="Formula1Model.Store.getVozace">
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Prikaz_Staza" FunctionName="Formula1Model.Store.Prikaz_Staza">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Prikaz_Staza_Result">
+                <ScalarProperty Name="StazaID" ColumnName="StazaID" />
+                <ScalarProperty Name="Staza" ColumnName="Staza" />
+                <ScalarProperty Name="DuzinaStaze" ColumnName="DuzinaStaze" />
+                <ScalarProperty Name="RekordStaze" ColumnName="RekordStaze" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pretraga_Staza" FunctionName="Formula1Model.Store.Pretraga_Staza">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Pretraga_Staza_Result">
+                <ScalarProperty Name="StazaID" ColumnName="StazaID" />
+                <ScalarProperty Name="Staza" ColumnName="Staza" />
+                <ScalarProperty Name="DuzinaStaze" ColumnName="DuzinaStaze" />
+                <ScalarProperty Name="RekordStaze" ColumnName="RekordStaze" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Unos_Staza" FunctionName="Formula1Model.Store.Unos_Staza" />
+          <FunctionImportMapping FunctionImportName="Izmjena_Staza" FunctionName="Formula1Model.Store.Izmjena_Staza" />
+          <FunctionImportMapping FunctionImportName="getStaze" FunctionName="Formula1Model.Store.getStaze">
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Prikaz_Timova" FunctionName="Formula1Model.Store.Prikaz_Timova">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Prikaz_Timova_Result">
+                <ScalarProperty Name="TimID" ColumnName="TimID" />
+                <ScalarProperty Name="Tim" ColumnName="Tim" />
+                <ScalarProperty Name="Vozaci" ColumnName="Vozaci" />
+                <ScalarProperty Name="Utrke" ColumnName="Utrke" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pretraga_Timova" FunctionName="Formula1Model.Store.Pretraga_Timova">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Pretraga_Timova_Result">
+                <ScalarProperty Name="TimID" ColumnName="TimID" />
+                <ScalarProperty Name="Tim" ColumnName="Tim" />
+                <ScalarProperty Name="Vozaci" ColumnName="Vozaci" />
+                <ScalarProperty Name="Utrke" ColumnName="Utrke" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Unos_Timova" FunctionName="Formula1Model.Store.Unos_Timova" />
+          <FunctionImportMapping FunctionImportName="Utrka_Combobox" FunctionName="Formula1Model.Store.Utrka_Combobox">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.Utrka_Combobox_Result">
+                <ScalarProperty Name="UtrkaID" ColumnName="UtrkaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="getKomboboxUtrka" FunctionName="Formula1Model.Store.getKomboboxUtrka">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.getKomboboxUtrka_Result">
+                <ScalarProperty Name="UtrkaID" ColumnName="UtrkaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="getKomboboxNatjecanja" FunctionName="Formula1Model.Store.getKomboboxNatjecanja">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.getKomboboxNatjecanja_Result">
+                <ScalarProperty Name="NatjecanjeID" ColumnName="NatjecanjeID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="getUtrke" FunctionName="Formula1Model.Store.getUtrke">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Formula1Model.getUtrke_Result">
+                <ScalarProperty Name="UtrkaID" ColumnName="UtrkaID" />
+                <ScalarProperty Name="Naziv" ColumnName="Naziv" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Izbrisi_Tim" FunctionName="Formula1Model.Store.Izbrisi_Tim" />
+          <FunctionImportMapping FunctionImportName="getIzmjena" FunctionName="Formula1Model.Store.getIzmjena">
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Izmjena_Timova" FunctionName="Formula1Model.Store.Izmjena_Timova" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
